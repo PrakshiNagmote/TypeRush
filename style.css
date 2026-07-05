@@ -1,0 +1,247 @@
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #0D1B2A;
+      --navy2:   #152232;
+      --navy3:   #1C2E42;
+      --cyan:    #00D4FF;
+      --cyan-dim:#0096B5;
+      --white:   #E8F4F8;
+      --slate:   #4A6380;
+      --slate2:  #2E4157;
+      --correct: #3DDC84;
+      --wrong:   #FF5A5A;
+    }
+
+    body {
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'Space Grotesk', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    /* ── Header ── */
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .logo {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    .logo span { color: var(--cyan); }
+    .tagline {
+      font-size: 0.85rem;
+      color: var(--slate);
+      margin-top: 0.3rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--navy2);
+      border: 1px solid var(--slate2);
+      border-radius: 16px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 720px;
+    }
+
+    /* ── Stats bar ── */
+    .stats {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 1.8rem;
+      flex-wrap: wrap;
+    }
+    .stat {
+      flex: 1;
+      min-width: 80px;
+      background: var(--navy3);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      text-align: center;
+    }
+    .stat-value {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--cyan);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      color: var(--slate);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 0.3rem;
+    }
+    .stat.timer .stat-value { color: var(--white); }
+    .stat.timer.warn .stat-value { color: var(--wrong); animation: pulse 0.5s ease infinite alternate; }
+
+    @keyframes pulse { from { opacity: 1; } to { opacity: 0.5; } }
+
+    /* ── Text display ── */
+    #text-display {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.15rem;
+      line-height: 1.95;
+      background: var(--navy3);
+      border-radius: 10px;
+      padding: 1.2rem 1.4rem;
+      margin-bottom: 1.2rem;
+      user-select: none;
+      letter-spacing: 0.04em;
+      word-break: break-word;
+    }
+
+    .char { position: relative; }
+    .char.correct { color: var(--correct); }
+    .char.wrong   { color: var(--wrong); background: rgba(255,90,90,0.15); border-radius: 2px; }
+    .char.pending { color: var(--slate); }
+    .char.current { color: var(--white); }
+    .char.current::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -2px;
+      width: 100%; height: 2px;
+      background: var(--cyan);
+      border-radius: 2px;
+      animation: blink 1s ease infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    /* ── Input ── */
+    #typing-input {
+      width: 100%;
+      background: var(--navy3);
+      border: 2px solid var(--slate2);
+      border-radius: 10px;
+      color: var(--white);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1rem;
+      padding: 0.85rem 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+      margin-bottom: 1.5rem;
+      resize: none;
+    }
+    #typing-input:focus { border-color: var(--cyan); }
+    #typing-input:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* ── Controls ── */
+    .controls {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 8px;
+      padding: 0.6rem 1.2rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--cyan); color: var(--navy); }
+    .btn-primary:hover { background: #33DEFF; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--slate);
+      border: 1px solid var(--slate2);
+    }
+    .btn-ghost:hover { border-color: var(--slate); color: var(--white); }
+
+    .difficulty { margin-left: auto; display: flex; gap: 0.5rem; }
+    .diff-btn {
+      font-size: 0.75rem;
+      padding: 0.5rem 0.8rem;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 1px solid var(--slate2);
+      background: transparent;
+      color: var(--slate);
+      font-family: 'Space Grotesk', sans-serif;
+      transition: all 0.15s;
+    }
+    .diff-btn.active, .diff-btn:hover {
+      border-color: var(--cyan-dim);
+      color: var(--cyan);
+      background: rgba(0,212,255,0.07);
+    }
+
+    /* ── Result overlay ── */
+    .result {
+      display: none;
+      text-align: center;
+      padding: 1rem 0;
+    }
+    .result.show { display: block; }
+    .result h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .result-grid {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.4rem;
+    }
+    .result-box {
+      background: var(--navy3);
+      border-radius: 10px;
+      padding: 1rem 1.6rem;
+      min-width: 110px;
+    }
+    .result-box .val {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--cyan);
+      line-height: 1;
+    }
+    .result-box .lbl {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--slate);
+      margin-top: 0.3rem;
+    }
+    .grade {
+      font-size: 1rem;
+      color: var(--slate);
+      margin-bottom: 1.2rem;
+    }
+    .grade strong { color: var(--cyan); }
+
+    /* Progress bar */
+    .progress-wrap {
+      background: var(--navy3);
+      border-radius: 999px;
+      height: 4px;
+      margin-bottom: 1.4rem;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      background: var(--cyan);
+      border-radius: 999px;
+      transition: width 0.1s linear;
+      width: 0%;
+    }
+  

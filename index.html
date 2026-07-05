@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TypeRush — Speed Test</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <script defer src="script.js"></script>
+   
+</head>
+<body>
+
+<header>
+  <div class="logo">Type<span>Rush</span></div>
+  <div class="tagline">How fast can you type?</div>
+</header>
+
+<div class="card">
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat timer" id="stat-timer">
+      <div class="stat-value" id="timer-val">60</div>
+      <div class="stat-label">Seconds</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value" id="wpm-val">0</div>
+      <div class="stat-label">WPM</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value" id="acc-val">100</div>
+      <div class="stat-label">Accuracy %</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value" id="err-val">0</div>
+      <div class="stat-label">Errors</div>
+    </div>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-wrap">
+    <div class="progress-bar" id="progress-bar"></div>
+  </div>
+
+  <!-- Text display -->
+  <div id="text-display"></div>
+
+  <!-- Input -->
+  <textarea id="typing-input" rows="2" placeholder="Click here and start typing…" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+
+  <!-- Controls -->
+  <div class="controls">
+    <button class="btn btn-primary" id="btn-restart">↺ Restart</button>
+    <button class="btn btn-ghost" id="btn-new">New Text</button>
+    <div class="difficulty">
+      <button class="diff-btn active" data-time="60">60s</button>
+      <button class="diff-btn" data-time="30">30s</button>
+      <button class="diff-btn" data-time="15">15s</button>
+    </div>
+  </div>
+
+  <!-- Result -->
+  <div class="result" id="result-panel">
+    <h2>🎉 Time's up!</h2>
+    <div class="result-grid">
+      <div class="result-box"><div class="val" id="r-wpm">0</div><div class="lbl">WPM</div></div>
+      <div class="result-box"><div class="val" id="r-acc">0</div><div class="lbl">Accuracy</div></div>
+      <div class="result-box"><div class="val" id="r-chars">0</div><div class="lbl">Chars Typed</div></div>
+      <div class="result-box"><div class="val" id="r-err">0</div><div class="lbl">Errors</div></div>
+    </div>
+    <p class="grade" id="r-grade"></p>
+    <button class="btn btn-primary" id="btn-try-again">Try Again</button>
+  </div>
+</div>
+
